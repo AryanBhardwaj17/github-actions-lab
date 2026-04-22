@@ -1,0 +1,24 @@
+name: py-test-pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: get-code
+      uses: actions/checkout@v4
+
+    - name: set-python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: run-py-tests
+      run: |
+        python -m pytest calc.py
